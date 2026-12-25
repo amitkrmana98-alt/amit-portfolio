@@ -37,7 +37,7 @@ export default function App() {
             </div>
             <h1>Smarter loan operations, powered by AI and automation.</h1>
             <p>
-              I bring 6+ years in loan syndication and agency servicing to process automation,
+              I bring 7 years in loan syndication and agency servicing to process automation,
               AI tools and LoanIQ testing, currently at National Australia Bank.
             </p>
             <div className="actions">
