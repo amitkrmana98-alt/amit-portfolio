@@ -1,5 +1,6 @@
 import React from 'react';
 import { figures, work, roles, projects, skills, credentials } from './content.js';
+import Demo from './Demo.jsx';
 
 const base = import.meta.env.BASE_URL;
 const photo = `${base}amit-manna.jpg`;
@@ -18,38 +19,57 @@ const Section = ({ id, title, children }) => (
 export default function App() {
   return (
     <>
-      <header className="top wrap">
-        <a className="name" href="#home">Amit Manna</a>
-        <nav aria-label="Sections">
-          <a href="#experience">Experience</a>
-          <a href="#work">Work</a>
-          <a href="#projects">Projects</a>
-          <a href="#contact">Contact</a>
-        </nav>
-      </header>
-
-      <main id="home">
+      <div className="stage" id="home">
+        <header className="top wrap">
+          <a className="name" href="#home">Amit Manna</a>
+          <nav aria-label="Sections">
+            <a href="#automation">Automation</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </header>
         <div className="hero wrap">
           <div className="intro">
-            <h1>I keep syndicated loans moving, accurately and on time.</h1>
+            <div className="who">
+              <img src={photo} alt="Amit Manna" width="822" height="956" />
+              <p><strong>Amit Manna</strong>Gurugram, India</p>
+            </div>
+            <h1>Smarter loan operations, powered by AI and automation.</h1>
             <p>
-              Banking operations professional in Gurugram with 6+ years in loan syndication,
-              agency servicing and commercial lending at National Australia Bank, Bank of America
-              and eClerx.
+              I bring 6+ years in loan syndication and agency servicing to process automation,
+              AI tools and LoanIQ testing, currently at National Australia Bank.
             </p>
             <div className="actions">
               <a className="button solid" href={resume} download>Download resume</a>
               <a className="button" href="#contact">Get in touch</a>
             </div>
           </div>
-          <img className="portrait" src={photo} alt="Amit Manna" width="822" height="956" />
+          <Demo />
         </div>
+      </div>
 
+      <main>
         <dl className="figures wrap">
           {figures.map(([value, label]) => (
             <div key={value}><dt>{value}</dt><dd>{label}</dd></div>
           ))}
         </dl>
+
+        <Section id="automation" title="Automation and transformation work">
+          <div className="bento">
+            {work.map((w) => (
+              <article key={w.title}>
+                <h3>{w.title}</h3>
+                <p className="place">{w.place}</p>
+                <p>{w.text}</p>
+              </article>
+            ))}
+          </div>
+          <ul className="tools" aria-label="Automation and AI tools">
+            {['VBA', 'Microsoft Power Automate', 'AI dashboards', 'Claude Code', 'GitHub Copilot', 'ChatGPT', 'LoanIQ'].map((t) => <li key={t}>{t}</li>)}
+          </ul>
+        </Section>
 
         <Section id="experience" title="Experience">
           <ol className="roles">
@@ -64,18 +84,6 @@ export default function App() {
               </li>
             ))}
           </ol>
-        </Section>
-
-        <Section id="work" title="Signature work">
-          <div className="tombstones">
-            {work.map((w) => (
-              <article key={w.title}>
-                <h3>{w.title}</h3>
-                <p className="place">{w.place}</p>
-                <p>{w.text}</p>
-              </article>
-            ))}
-          </div>
         </Section>
 
         <Section id="projects" title="Projects">

@@ -6,9 +6,9 @@ export const figures = [
 
 export const work = [
   {
-    title: 'Syndicated Loans migration',
-    place: 'London to India',
-    text: 'Led the transition of the Syndicated Loans project through a multi-phase process migration with zero business disruption.',
+    title: 'Process automation',
+    place: 'Reporting, email and invoicing',
+    text: 'Contributing to automation and workflow improvement across day-to-day operations.',
   },
   {
     title: 'LoanIQ functional testing',
@@ -21,9 +21,9 @@ export const work = [
     text: 'Built and implemented reporting structures that strengthened regulatory oversight and audit readiness.',
   },
   {
-    title: 'Process automation',
-    place: 'Reporting, email and invoicing',
-    text: 'Contributing to automation and workflow improvement across day-to-day operations.',
+    title: 'Syndicated Loans migration',
+    place: 'London to India',
+    text: 'Led the transition of the Syndicated Loans project through a multi-phase process migration with zero business disruption.',
   },
 ];
 
