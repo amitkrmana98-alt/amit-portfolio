@@ -1,5 +1,5 @@
 import React from 'react';
-import { figures, work, roles, projects, skills, credentials } from './content.js';
+import { figures, automations, work, roles, projects, skills, credentials } from './content.js';
 import Demo from './Demo.jsx';
 
 const base = import.meta.env.BASE_URL;
@@ -56,7 +56,19 @@ export default function App() {
           ))}
         </dl>
 
-        <Section id="automation" title="Automation and transformation work">
+        <Section id="automation" title="Automations I’ve built">
+          <div className="built">
+            {automations.map((a) => (
+              <article key={a.title}><h3>{a.title}</h3><p>{a.text}</p></article>
+            ))}
+          </div>
+          <p className="note">Details are confidential, so they are described only at a high level.</p>
+          <ul className="tools" aria-label="Automation and AI tools">
+            {['VBA', 'Microsoft Power Automate', 'AI dashboards', 'Claude Code', 'GitHub Copilot', 'ChatGPT', 'LoanIQ'].map((t) => <li key={t}>{t}</li>)}
+          </ul>
+        </Section>
+
+        <Section id="work" title="Transformation work">
           <div className="bento">
             {work.map((w) => (
               <article key={w.title}>
@@ -66,9 +78,6 @@ export default function App() {
               </article>
             ))}
           </div>
-          <ul className="tools" aria-label="Automation and AI tools">
-            {['VBA', 'Microsoft Power Automate', 'AI dashboards', 'Claude Code', 'GitHub Copilot', 'ChatGPT', 'LoanIQ'].map((t) => <li key={t}>{t}</li>)}
-          </ul>
         </Section>
 
         <Section id="experience" title="Experience">

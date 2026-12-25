@@ -4,12 +4,13 @@ export const figures = [
   ['7', 'analysts managed and trained at National Australia Bank'],
 ];
 
+export const automations = [
+  { title: 'Reporting', text: 'An automation I built for recurring reporting work.' },
+  { title: 'Invoicing', text: 'An automation I built to support the invoicing process.' },
+  { title: 'Internal task management', text: 'A solution I built to organise and track internal tasks.' },
+];
+
 export const work = [
-  {
-    title: 'Process automation',
-    place: 'Reporting, email and invoicing',
-    text: 'Contributing to automation and workflow improvement across day-to-day operations.',
-  },
   {
     title: 'LoanIQ functional testing',
     place: 'With the LoanIQ Support team',
