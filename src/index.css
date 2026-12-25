@@ -1,45 +1,66 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@layer base {
-  html {
-    color-scheme: dark;
-  }
-  body {
-    background-color: #060A17;
-  }
+:root{--paper:#F7F4EC;--panel:#FFFDF8;--navy:#14213D;--ink:#414A5E;--gold:#7C6130;--rule:#DCD4C2;
+--serif:'Newsreader Variable',Georgia,serif;--sans:'Instrument Sans Variable',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);color:var(--navy);font-weight:420;line-height:1.12;text-wrap:balance}
+a{color:var(--navy)}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+ul,ol{list-style:none}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.6rem 2rem;padding-block:1.4rem;border-bottom:1px solid var(--rule)}
+.name{font:500 1.35rem var(--serif);text-decoration:none}
+nav{display:flex;gap:1.35rem;font-size:.95rem}
+nav a{text-decoration:none;color:var(--ink);padding-block:.25rem}
+nav a:hover{color:var(--gold)}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:4rem;align-items:center;padding-block:4.5rem}
+h1{font-size:clamp(2.5rem,5.2vw,3.9rem);letter-spacing:-.018em;font-weight:360}
+.intro p{margin-top:1.5rem;max-width:34rem;font-size:1.15rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.button{display:inline-block;padding:.8rem 1.4rem;border:1px solid var(--navy);text-decoration:none;font-weight:550;font-size:.98rem;border-radius:2px}
+.button:hover{background:rgba(20,33,61,.07)}
+.button.solid{background:var(--navy);color:var(--paper)}
+.button.solid:hover{background:#22345c}
+.portrait{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%;border-radius:999px 999px 2px 2px;animation:in .9s ease-out both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.figures{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--navy)}
+.figures div{padding:2rem 1.75rem}
+.figures div+div{border-left:1px solid var(--rule)}
+.figures dt{font:360 clamp(3rem,6vw,4.25rem)/1 var(--serif);color:var(--navy);font-variant-numeric:lining-nums}
+.figures dd{margin-top:.6rem;max-width:16rem;line-height:1.45}
+.section{padding-top:6rem}
+h2{font-size:clamp(2rem,4vw,2.75rem);margin-bottom:2.25rem}
+h3{font-size:1.45rem;font-weight:500}
+.roles>li{display:grid;grid-template-columns:13rem 1fr;gap:1rem 2rem;padding-block:2rem;border-top:1px solid var(--rule)}
+.dates{color:var(--gold);font-weight:550;font-size:.95rem}
+.company{color:var(--navy);font-weight:550}
+.roles ul{margin-top:.8rem;max-width:42rem}
+.roles ul li+li{margin-top:.5rem}
+.tombstones{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.tombstones article{background:var(--panel);border:1px solid var(--navy);outline:1px solid var(--navy);outline-offset:-6px;padding:2.5rem 2rem;text-align:center}
+.tombstones .place{color:var(--gold);font:italic 1.15rem var(--serif);margin-block:.5rem 1.25rem;padding-bottom:1.25rem;background:linear-gradient(var(--gold),var(--gold)) bottom/3rem 1px no-repeat}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:3rem;border-top:1px solid var(--rule);padding-top:2rem}
+.projects p{margin-top:.6rem;max-width:28rem}
+.rows>div{display:grid;grid-template-columns:13rem 1fr;gap:.35rem 2rem;padding-block:1.25rem;border-top:1px solid var(--rule)}
+.rows dt{color:var(--navy);font-weight:600}
+.rows dd{max-width:44rem}
+.outside{margin-top:1.5rem;font:italic 1.2rem var(--serif)}
+.contact{margin-top:6rem;background:var(--navy);color:#D9DCE5;padding-block:5rem 2rem}
+.contact h2{color:var(--paper);margin-bottom:1rem}
+.contact .button{color:var(--paper);border-color:var(--paper)}
+.contact .button:hover{background:rgba(247,244,236,.12)}
+.contact .button.solid{background:var(--paper);color:var(--navy)}
+.address{margin-top:1.5rem;overflow-wrap:anywhere}
+.copy{margin-top:4rem;font-size:.9rem;color:#AEB5C6}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:2.5rem;padding-block:2.75rem}
+  .portrait{max-width:26rem;margin-inline:auto}
+  .figures{grid-template-columns:1fr}
+  .figures div{padding:1.5rem 0}
+  .figures div+div{border-left:0;border-top:1px solid var(--rule)}
+  .section{padding-top:4rem}
+  .roles>li,.rows>div,.tombstones,.projects{grid-template-columns:1fr}
+  .projects{gap:2rem}
+  nav{width:100%;justify-content:space-between;gap:.5rem}
 }
-
-.font-handwriting {
-  font-family: 'Caveat', cursive, sans-serif;
-}
-
-.bg-grid-pattern {
-  background-size: 32px 32px;
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-}
-
-.glow-effect {
-  box-shadow: 0 0 50px -10px rgba(37, 99, 235, 0.15);
-}
-
-.glow-cyan {
-  box-shadow: 0 0 40px -10px rgba(6, 182, 212, 0.2);
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #060A17;
-}
-::-webkit-scrollbar-thumb {
-  background: #1C2541;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #2563EB;
-}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.portrait{animation:none}}
